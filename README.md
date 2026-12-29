@@ -345,6 +345,7 @@ The modern 155 categories and 21 legacy ones cover all categories present in the
 The completeness of **arxivql** taxonomy was verified against the [full arXiv metadata dump](https://www.kaggle.com/datasets/Cornell-University/arxiv):
 ```python
 import json
+from datetime import date
 from arxivql.taxonomy import categories_by_id
 
 num_articles = 0
@@ -357,11 +358,13 @@ with open("arxiv-metadata-oai-snapshot.json", "r") as fp:
         num_categories += len(article_categories)
         for category in article_categories:
             assert category in categories_by_id
+print("date:            ", date.today())
 print("total articles:  ", num_articles)
 print("total categories:", num_categories)
 # Output:
-# total articles:   2890332
-# total categories: 4978826
+# date:             2026-12-29
+# total articles:   3318391
+# total categories: 5761264
 ```
 
 According to the official [arXiv Category Taxonomy](https://arxiv.org/category_taxonomy) documentation,
